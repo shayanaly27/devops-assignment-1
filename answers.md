@@ -85,3 +85,96 @@ Explanation: The assignment writes `rwr-----`, which looks like a typo, so I use
 - run.sh = 754: the owner can read, write and execute (7), the group can read and execute (5), others can only read (4).
 
 ![Part 2 Task 2](screenshots/p2t2.png)
+
+## Part 2, Task 3
+
+Commands:
+```
+cd ~/assignment/linux
+printf 'INFO start\nERROR disk full\nINFO user login\nWARN slow response\nERROR timeout\nINFO user logout\nERROR disk full\nINFO backup done\nWARN memory high\nERROR timeout\nINFO restart\nERROR disk full\n' > server.log
+grep ERROR server.log | wc -l
+grep WARN server.log | wc -l
+grep ERROR server.log | grep disk
+```
+
+Output:
+```
+5
+2
+ERROR disk full
+ERROR disk full
+ERROR disk full
+```
+
+Explanation: `grep ERROR` selects the lines containing ERROR and `wc -l` counts them through the pipe, so there are 5 ERROR lines and 2 WARN lines. Piping the ERROR lines into a second `grep disk` keeps only the lines with both words, giving three "ERROR disk full" lines.
+
+## Part 2, Task 5
+
+Commands:
+```
+whoami
+groups
+sudo apt update
+```
+
+Output:
+```
+shayan
+shayan adm cdrom sudo dip plugdev users
+Hit:1 http://archive.ubuntu.com/ubuntu resolute InRelease
+Hit:2 http://security.ubuntu.com/ubuntu resolute-security InRelease
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Hit:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease
+Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [960 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [439 kB]
+Fetched 1536 kB in 2s (797 kB/s)
+122 packages can be upgraded. Run 'apt list --upgradable' to see them.
+```
+
+Explanation: I am the user `shayan`, and I belong to the `sudo` group, which allows me to run commands as root. It is safer to use sudo for single commands than to stay logged in as root, because I get root rights only for that one command, the use is logged and needs my password, and a typo cannot damage the whole system the way it could in a permanent root shell.
+
+## Part 3, Task 3
+
+Commands:
+```
+echo "DevOps assignment 1" >> README.md
+git status
+git add README.md
+git status
+git commit -m "Update README"
+git status
+```
+
+Output:
+```
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   README.md
+
+[main db7d551] Update README
+ 1 file changed, 1 insertion(+)
+
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+```
+
+Explanation:
+- After editing README.md, the change is in the **working directory** (modified, not staged).
+- After `git add README.md`, the change is in the **staging area**.
+- After `git commit`, the change is in the **repository** (the local commit history).
