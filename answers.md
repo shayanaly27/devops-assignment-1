@@ -267,3 +267,115 @@ Review: I left two comments on my partner's pull request, one on a specific line
 ## Part 4, Task 4
 
 Closed issue: https://github.com/shayanaly27/devops-assignment-1/issues/1
+
+## Part 6, Task 1: sys_report.sh
+
+Script:
+```bash
+#!/bin/bash
+HOST=$(hostname)
+TODAY=$(date +%F)
+echo "Hostname: $HOST"
+echo "Date: $TODAY"
+echo "User: $(whoami)"
+echo "Disk usage of /:"
+df -h /
+```
+
+Output of one run:
+```
+Hostname: DESKTOP-M1O32U8
+Date: 2026-12-07
+User: shayan
+Disk usage of /:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.6G  955G   1% /
+```
+
+Explanation: `$(hostname)` and `$(date +%F)` are command substitution. They run the command and store its output in the variables HOST and TODAY. `date +%F` gives the format YYYY-MM-DD.
+
+## Part 6, Task 2: backup_linux.sh
+
+Script:
+```bash
+#!/bin/bash
+SRC="$HOME/assignment/linux"
+DEST="$HOME/assignment/backups"
+TS=$(date +%Y-%m-%d-%H%M)
+
+if [ ! -d "$SRC" ]; then
+    echo "Error: source folder $SRC does not exist" >&2
+    exit 1
+fi
+
+mkdir -p "$DEST"
+tar -czf "$DEST/linux-$TS.tar.gz" -C "$HOME/assignment" linux
+echo "Backup created: $DEST/linux-$TS.tar.gz"
+```
+
+Normal run and archive contents (`tar -tzf`):
+```
+Error: source folder /home/shayan/assignment/linux does not exist
+linux/
+linux/report.txt
+linux/server.log
+linux/run.sh
+linux/data/
+linux/data/archive/
+linux/data/reports/
+```
+
+Source folder renamed, script run again, then `echo $?`:
+```
+Error: source folder /home/shayan/assignment/linux does not exist
+exit code: 1
+```
+
+Explanation: The script builds the timestamp with `date +%Y-%m-%d-%H%M`, creates the backup folder with `mkdir -p`, and archives the folder with `tar -czf`. If the source folder is missing, it prints an error and exits with code 1, which the output above shows.
+
+![Part 6 Task 2](screenshots/p6a.png)
+
+## Part 6, Task 3: site_check.sh
+
+Script:
+```bash
+#!/bin/bash
+CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+
+if [ "$CODE" = "200" ]; then
+    echo "OK"
+else
+    echo "FAIL $CODE"
+    exit 1
+fi
+```
+
+With apache2 running, then `echo $?`:
+```
+
+## Part 6, Task 4: cron
+
+Commands:
+```
+crontab -e
+crontab -l
+tail ~/assignment/cron.log
+```
+
+Output of `crontab -l`:
+```
+*/2 * * * * /home/shayan/devops-assignment-1/scripts/site_check.sh >> /home/shayan/assignment/cron.log 2>&1
+```
+
+Last lines of the log:
+```
+OK
+```
+
+Time fields (not installed):
+- (a) Every day at 14:30: `30 14 * * *`
+- (b) Monday to Friday at 06:00: `0 6 * * 1-5`
+
+Explanation: `*/2` in the minute field means every 2 minutes. `>> file 2>&1` appends normal output and errors to the log. I used absolute paths because cron does not run in my current folder.
+
+![Part 6 Task 4](screenshots/p6c.png)
