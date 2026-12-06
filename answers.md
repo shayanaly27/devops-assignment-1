@@ -178,3 +178,79 @@ Explanation:
 - After editing README.md, the change is in the **working directory** (modified, not staged).
 - After `git add README.md`, the change is in the **staging area**.
 - After `git commit`, the change is in the **repository** (the local commit history).
+
+## Part 4, Task 2
+
+Commands:
+```
+echo "Hello from main" > greeting.txt
+git add greeting.txt && git commit -m "Add greeting"
+git switch -c branch-a
+echo "Hello from A" > greeting.txt
+git commit -am "Greeting from A"
+git switch main
+git switch -c branch-b
+echo "Hello from B" > greeting.txt
+git commit -am "Greeting from B"
+git switch main
+git merge branch-a
+git merge branch-b
+cat greeting.txt
+```
+
+Output (the conflict):
+```
+Updating 9076c06..091454a
+Fast-forward
+ greeting.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Auto-merging greeting.txt
+CONFLICT (content): Merge conflict in greeting.txt
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+greeting.txt with the conflict markers:
+```
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
+```
+
+Resolution: I edited the file to keep both greetings and removed the markers, then committed.
+
+Commands:
+```
+printf 'Hello from A\nHello from B\n' > greeting.txt
+git add greeting.txt
+git commit -m "Resolve conflict: keep both greetings"
+git log --oneline --graph
+```
+
+Output:
+```
+*   d8277e5 Resolve conflict: keep both greetings
+|\  
+| * 53acff4 Greeting from B
+* | 091454a Greeting from A
+|/  
+* 9076c06 Add greeting
+* 8d64032 Edit notes.md
+* e44717b Add notes.md
+* 86d9090 Part 2: tasks 3 and 5, Part 3 task 3
+* 8b3857c Part 2: tasks 1-2
+* 524cad6 Part 1: concepts, Part 3 task 3
+* db7d551 Update README
+* c23d609 Add screenshots
+* 8755bde Part 3 task 1: add screenshot
+```
+
+Explanation:
+- `<<<<<<< HEAD` marks the start of the version from my current branch (main, which already had branch-a merged in), here "Hello from A".
+- `=======` separates the two versions of the same lines.
+- `>>>>>>> branch-b` marks the end of the incoming version from branch-b, here "Hello from B".
+- Git could not resolve this by itself because both branches changed the same line of the same file in different ways after they split. Git cannot know which text I want, or whether I want both, so it stops and asks me to decide.
+- The first merge (branch-a) was a fast-forward because main had no new commits. The second merge (branch-b) conflicted because main now contained A's change.
+
+![Part 4 Task 2](screenshots/p4t2.png)
