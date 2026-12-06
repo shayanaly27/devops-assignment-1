@@ -254,3 +254,12 @@ Explanation:
 - The first merge (branch-a) was a fast-forward because main had no new commits. The second merge (branch-b) conflicted because main now contained A's change.
 
 ![Part 4 Task 2](screenshots/p4t2.png)
+
+## Part 4, Task 3
+
+Partner: PARTNER_NAME
+
+- My pull request to my partner's repo: PASTE_LINK_1
+- My partner's pull request to my repo: PASTE_LINK_2
+
+Review: I left two comments on my partner's pull request, one on a specific line in Files changed, then approved it and merged it.
