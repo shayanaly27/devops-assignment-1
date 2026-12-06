@@ -263,3 +263,7 @@ Partner: PARTNER_NAME
 - My partner's pull request to my repo: PASTE_LINK_2
 
 Review: I left two comments on my partner's pull request, one on a specific line in Files changed, then approved it and merged it.
+
+## Part 4, Task 4
+
+Closed issue: https://github.com/shayanaly27/devops-assignment-1/issues/1
