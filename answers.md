@@ -37,3 +37,51 @@ Problem 2: Releases happen only every three months, so each release is huge, ris
 - An automated test that fails a push within minutes: Feedback.
 - A blameless review after an outage: Continual learning.
 - Releasing small changes every day instead of one big release every quarter: Flow.
+
+## Part 2, Task 1
+
+Commands:
+```
+mkdir -p ~/assignment/linux/data/reports ~/assignment/linux/data/archive
+ls -R ~/assignment/linux
+```
+
+Output:
+```
+/home/shayan/assignment/linux:
+data
+
+/home/shayan/assignment/linux/data:
+archive  reports
+
+/home/shayan/assignment/linux/data/archive:
+
+/home/shayan/assignment/linux/data/reports:
+```
+
+Explanation: `mkdir -p` creates the whole path and any missing parent folders in one command. `ls -R` lists the folders recursively, so I can see both `reports` and `archive` inside `data`.
+
+## Part 2, Task 2
+
+Commands:
+```
+cd ~/assignment/linux
+touch report.txt run.sh
+chmod 640 report.txt
+chmod 754 run.sh
+ls -l
+```
+
+Output:
+```
+total 4
+drwxr-xr-x 4 shayan shayan 4096 Dec  7 01:00 data
+-rw-r----- 1 shayan shayan    0 Dec  7 01:01 report.txt
+-rwxr-xr-- 1 shayan shayan    0 Dec  7 01:01 run.sh
+```
+
+Explanation: The assignment writes `rwr-----`, which looks like a typo, so I used `rw-r-----`, which is 640.
+- report.txt = 640: the owner can read and write (6), the group can only read (4), others have no access (0).
+- run.sh = 754: the owner can read, write and execute (7), the group can read and execute (5), others can only read (4).
+
+![Part 2 Task 2](screenshots/p2t2.png)
